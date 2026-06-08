@@ -1,0 +1,48 @@
+# Minimal dependency set for the nuScenes -> Cosmos (hdmap / world_scenario) pipeline.
+# Captured from the working env (conda env `cosmos-predict1`, Python 3.10.20).
+#
+# Recommended install with uv into a fresh Python 3.10 venv (see README.md):
+#     uv venv --python 3.10 .venv
+#     source .venv/bin/activate
+#     # torch built for CUDA 12.4 (GPU required for world_scenario rendering):
+#     uv pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+#     uv pip install -r requirements.txt
+#
+# If exact reproduction is needed, use requirements-full.txt instead (full freeze).
+
+# --- core convert/render ---
+numpy==1.26.4
+scipy==1.15.3
+pyarrow==24.0.0
+msgpack==1.1.2
+webdataset==1.0.2
+termcolor==2.5.0
+tqdm==4.66.5
+click==8.3.1
+
+# --- geometry / map ---
+shapely==2.1.2
+trimesh==4.12.2
+pymap3d==3.2.0
+pyproj==3.7.1
+scikit-image==0.25.2
+einops==0.8.1
+
+# --- world_scenario GPU rendering (moderngl + pycg) ---
+moderngl==5.12.0
+glcontext==3.0.0
+python-pycg==1.0.3
+
+# --- video / image IO ---
+opencv-python==4.10.0.84
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+decord==0.6.0
+matplotlib==3.10.8
+
+# --- parallel (renderer; we run with USE_RAY=False but the import must resolve) ---
+ray==2.55.1
+
+# NOTE: torch is intentionally NOT listed here — install it first with the CUDA
+# index matching your machine (see header / README). The working env used
+# torch==2.6.0+cu124.
